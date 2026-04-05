@@ -1,0 +1,31 @@
+function login() {
+  const email = document.getElementById("email").value;
+  const pass = document.getElementById("password").value;
+
+  const saved = localStorage.getItem(email);
+
+  if (saved === pass) {
+
+    // 👑 Admin
+    if (email === "lethabophenyo53@gmail.com") {
+      let choice = confirm("Go to Admin Panel? Click Cancel for Journal");
+
+      if (choice) {
+        window.location.href = "admin.html";
+      } else {
+        window.location.href = "journal.html";
+      }
+      return;
+    }
+
+    // 💎 Normal user
+    if (localStorage.getItem("paid-" + email) === "true") {
+      window.location.href = "journal.html";
+    } else {
+      alert("Please pay R50 to access journal");
+    }
+
+  } else {
+    alert("Invalid login");
+  }
+}
