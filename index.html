@@ -38,7 +38,7 @@
       font-size: 14px;
     }
 
-    /* ✨ POSITION YOUR WRITING BOXES */
+    /* POSITION WRITING */
     .box1 { top: 150px; }
     .box2 { top: 300px; }
     .box3 { top: 450px; }
@@ -68,37 +68,37 @@
 <!-- 🌸 STORY -->
 <div class="page">
   <img src="Real story.jpg">
-  <textarea class="box2" id="storyEntry"></textarea>
+  <textarea class="box2" id="story"></textarea>
 </div>
 
-<!-- 📝 DAILY TASK -->
+<!-- 📝 TASK -->
 <div class="page">
   <img src="Daily task.jpg">
-  <textarea class="box1" id="taskEntry"></textarea>
+  <textarea class="box1" id="task"></textarea>
 </div>
 
 <!-- 🌱 ROUTINE -->
 <div class="page">
   <img src="Glow routine.jpg">
-  <textarea class="box1" id="routineEntry"></textarea>
+  <textarea class="box1" id="routine"></textarea>
 </div>
 
 <!-- 📓 NOTES -->
 <div class="page">
   <img src="notes.jpg">
-  <textarea class="box1" id="notesEntry"></textarea>
+  <textarea class="box1" id="notes"></textarea>
 </div>
 
 <!-- ✨ AFFIRMATION -->
 <div class="page">
   <img src="Daily affirmation.jpg">
-  <textarea class="box2" id="affirmEntry"></textarea>
+  <textarea class="box2" id="affirm"></textarea>
 </div>
 
 <!-- 🌙 CLOSING -->
 <div class="page">
   <img src="Closing page.jpg">
-  <textarea class="box2" id="closingEntry"></textarea>
+  <textarea class="box2" id="closing"></textarea>
 </div>
 
 <br>
@@ -133,24 +133,24 @@ function prevPage() {
   }
 }
 
-/* 💾 SAVE */
+/* SAVE */
 function saveToday() {
   const today = new Date().toDateString();
 
   const data = {
-    story: document.getElementById("storyEntry")?.value,
-    task: document.getElementById("taskEntry")?.value,
-    routine: document.getElementById("routineEntry")?.value,
-    notes: document.getElementById("notesEntry")?.value,
-    affirm: document.getElementById("affirmEntry")?.value,
-    closing: document.getElementById("closingEntry")?.value
+    story: document.getElementById("story")?.value,
+    task: document.getElementById("task")?.value,
+    routine: document.getElementById("routine")?.value,
+    notes: document.getElementById("notes")?.value,
+    affirm: document.getElementById("affirm")?.value,
+    closing: document.getElementById("closing")?.value
   };
 
   localStorage.setItem(today, JSON.stringify(data));
   alert("Saved 💖");
 }
 
-/* 📖 LOAD */
+/* LOAD */
 function loadToday() {
   const today = new Date().toDateString();
   const saved = localStorage.getItem(today);
@@ -158,12 +158,12 @@ function loadToday() {
   if (saved) {
     const data = JSON.parse(saved);
 
-    if (data.story) document.getElementById("storyEntry").value = data.story;
-    if (data.task) document.getElementById("taskEntry").value = data.task;
-    if (data.routine) document.getElementById("routineEntry").value = data.routine;
-    if (data.notes) document.getElementById("notesEntry").value = data.notes;
-    if (data.affirm) document.getElementById("affirmEntry").value = data.affirm;
-    if (data.closing) document.getElementById("closingEntry").value = data.closing;
+    if (data.story) document.getElementById("story").value = data.story;
+    if (data.task) document.getElementById("task").value = data.task;
+    if (data.routine) document.getElementById("routine").value = data.routine;
+    if (data.notes) document.getElementById("notes").value = data.notes;
+    if (data.affirm) document.getElementById("affirm").value = data.affirm;
+    if (data.closing) document.getElementById("closing").value = data.closing;
   }
 
   showPage();
